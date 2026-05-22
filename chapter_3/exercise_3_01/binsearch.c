@@ -85,8 +85,8 @@ int binsearch(int x, int v[], int n) {
         }
     }
 
-    if (x == v[low - 1]) {
-        return low - 1;
+    if (high >= 0 && x == v[high - 1]) {
+        return high;
     }
 
     return -1;
