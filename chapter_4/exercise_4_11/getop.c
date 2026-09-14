@@ -103,30 +103,75 @@ int getop(char s[]) {
         return c;
     }
 
-    if (c == '-') {
-        int next = getchar();
-        if (!isdigit(next) && next != '.') {
-            return next;
+  if (c == '-') {
+    int next = getchar();
+    if (next == ' ' || next == '\t' || next == '\n' || next == EOF) {
+        if (next != EOF) {
+            ungetch(next); 
         }
+        s[0] = '-';
+        s[1] = '\0';
+        return NUMBER; 
+    }
+    if (isdigit(next) || next == '.') {
+        s[1] = '\0';
+        ungetch(next); 
+        return c; 
+    }
+    ungetch(next);
+    return c;
+}
+if (isdigit(c)) {
+    int i = 0;
+    s[i] = c; 
+    i++;
 
-        s[i] = c;
-        c = next = buf;
-    } else {
-        c = getchar();
+
+    while (i < MAXOP - 1) {
+        int next_c = getchar();
+        if (isdigit(next_c)) {
+            s[i++] = next_c;
+        } else {
+            if (next_c != EOF) {
+                ungetch(next_c); 
+            }
+            break;
+        }
     }
 
-    if (isdigit(c)) {
-        while (isdigit(s[++i] = c = getchar()))
-            ;
+
+    if (i < MAXOP - 1) {
+        int next_c = getchar();
+        if (next_c == '.') {
+            s[i++] = '.';
+            while (i < MAXOP - 1) {
+                next_c = getchar();
+                if (isdigit(next_c)) {
+                    s[i++] = next_c;
+                } else {
+                    if (next_c != EOF) {
+                        ungetch(next_c);
+                    }
+                    break;
+                }
+            }
+        } else {
+            if (next_c != EOF) {
+                ungetch(next_c);
+            }
+        }
     }
 
-    if (c == '.') {
-        while (isdigit(s[++i] = c = getchar()))
-            ;
-    }
+    s[i] = '\0'; 
 
-    if (c != EOF) {
-        buf = c;
+    if (i >= MAXOP - 1) {
+        printf("error: token too long\n");
+    }
+    
+    return NUMBER;
+
+ 
+
     }
 
     return NUMBER;
